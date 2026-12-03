@@ -1,5 +1,8 @@
 # Title rules
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+> The lists and numbers that `title_score.py` checks live in JSON: the `titles` section of `templates/youtube-operator.example.json`, passed with `--config`. That file is the slot the script reads.
+
 ## Hard limits (YouTube)
 
 - 100 characters at most.

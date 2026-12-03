@@ -17,10 +17,20 @@ git clone https://github.com/mavrin-xv/youtube-operator && cd youtube-operator
 ```
 
 <!-- install-notes:start -->
-Other ways in: as a Claude Code plugin, run `/plugin marketplace add mavrin-xv/youtube-operator` and then `/plugin install youtube-operator@youtube-operator`. For Codex or another agent that reads `SKILL.md`, copy the folders under `skills/` into its skills directory. On Windows, run `install.sh` from Git Bash or WSL and type `py -3` where these docs say `python3`.
+Other ways in: as a Claude Code plugin, run `/plugin marketplace add mavrin-xv/youtube-operator` and then `/plugin install youtube-operator@youtube-operator`. For Codex or another agent that reads `SKILL.md`, copy the folders under `skills/` into its skills directory (for Codex, `~/.codex/skills`) and copy the files in the root `templates/` into each skill's `templates/` folder, as `install.sh` does: `for s in skills/*/; do d=~/.codex/skills/$(basename "$s"); cp -R "$s" "$d"; mkdir -p "$d/templates"; cp templates/* "$d/templates/"; done`. Nothing in the skills needs slash commands or plugins. On Windows, run `install.sh` from Git Bash or WSL and type `py -3` where these docs say `python3`.
 <!-- install-notes:end -->
 
 Then tell your agent: `find outliers on @channel1,@channel2` or `score these titles: ...` or paste your Studio numbers and say `review this video`.
+
+## For agents: start here
+
+Needs Python 3.8+ (standard library only). No paid services. `YOUTUBE_API_KEY` (free YouTube Data API v3 key) is optional: it only feeds `outlier_finder.py --channels` and `comment_questions.py --video`; without it, both read JSON files you build by hand (`--sample`, `--file`).
+
+1. Install (above) and keep the clone: `docs/` and `examples/` are not copied into the skills folder. Paths in a `SKILL.md` are relative to that skill's folder, so call scripts by full path, for example `python3 ~/.claude/skills/topic-finder/scripts/topic_score.py`.
+2. Prove it works offline: run the checks in [AGENTS.md](AGENTS.md) from the repo root; each prints the result noted beside it.
+3. Read `skills/video-pipeline/SKILL.md` first. It routes to the other six skills; on a new channel it starts with `channel-lane`.
+4. Ask the owner: what they make or sell and why they want a channel, their handle, 10 to 15 neighbour channels, whether they have an API key, and for a review the Studio CSV exports (traffic source and retention) plus the video length.
+5. Fill the slots for their channel, not the shipped woodworking example: `skills/channel-lane/templates/channel-card.md`, one `skills/video-pipeline/templates/video-card.md` per video, `templates/channel-canon.md`, a baseline JSON shaped like `examples/data/baseline.json`, and a copy of `templates/youtube-operator.example.json` passed with `--config` once their own word lists and weights exist. [docs/build-your-own-canon.md](docs/build-your-own-canon.md) has a recipe and a test for each.
 
 ---
 
@@ -81,6 +91,10 @@ channel card (once)            video card (per video)
 
 Each skill reads the video card, does its stage, writes the result back and checks its gate. Production (filming, editing, animation, voice) is yours; the pack hands it an approved package and script. More in [docs/how-it-works.md](docs/how-it-works.md).
 
+## Make it yours
+
+The title rules, word lists, script structures and topic weights that ship here are an example from a general how-to channel. Keep the gates and the scripts, and replace the taste with your own: packaging rules measured on your top 20% of videos, weights checked against videos you already published, and one lesson from every review written into your channel canon file. The three linters read your values from one JSON file with `--config`. Recipes with the exact files and flags: [docs/build-your-own-canon.md](docs/build-your-own-canon.md).
+
 ## Configure
 
 | Setting | Where | Default |
@@ -90,8 +104,9 @@ Each skill reads the video card, does its stage, writes the result back and chec
 | Review sample floor | `video_review.py --min-impressions` | 1,000 |
 | Your baselines | a small JSON file, see `examples/data/baseline.json` | none: the review still runs, without a baseline column |
 | Outlier window | `outlier_finder.py --days`, `--min-age-days`, `--long-only` | 365 days, skip videos under 14 days old |
+| Word lists, length band, topic weights | `--config your.json` on `title_score.py`, `script_lint.py`, `topic_score.py`; start from `templates/youtube-operator.example.json` | built-in defaults, same as the example file |
 
-Install without the script: copy the folders in `skills/` to `~/.claude/skills/` (or your agent's skills folder).
+Install without the script: copy the folders in `skills/` to `~/.claude/skills/` (or your agent's skills folder), then copy the files in the root `templates/` into each skill's `templates/` folder.
 
 ## Honest limits
 

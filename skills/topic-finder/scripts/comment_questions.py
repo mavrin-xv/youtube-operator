@@ -144,7 +144,7 @@ def main():
         return
     print(f"{len(comments)} comments, {len(kept)} questions, {len(groups)} group(s)\n")
     for i, gr in enumerate(groups, 1):
-        common = sorted(gr["kw"], key=lambda w: -sum(w in keywords(x["text"]) for x in gr["items"]))[:5]
+        common = sorted(gr["kw"], key=lambda w: (-sum(w in keywords(x["text"]) for x in gr["items"]), w))[:5]   # ties by name, so runs repeat
         print(f"{i}. [{len(gr['items'])} asked, {sum(x['likes'] for x in gr['items'])} likes]  {', '.join(common)}")
         print(f"   \"{gr['items'][0]['text'].strip()[:220]}\"")
     print("\nWrite one title that answers each group of 2 or more. Praise and spam were dropped.")

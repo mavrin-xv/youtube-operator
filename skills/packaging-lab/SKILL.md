@@ -22,7 +22,8 @@ not save the video; if the package is written first, the script has to deliver s
 
    Each concept is a title, a thumbnail sketch (0 to 4 words of text, at most 3 visual elements) and a first
    spoken line. Rules for each part: [references/title-rules.md](references/title-rules.md) and
-   [references/thumbnail-checklist.md](references/thumbnail-checklist.md).
+   [references/thumbnail-checklist.md](references/thumbnail-checklist.md). Both files are a shipped example. If the
+   channel has its own canon file and config, they win: see `docs/build-your-own-canon.md` in the pack repo.
 2. **Lint the titles.** Put 5 to 10 drafts in a file and run:
 
    ```bash
@@ -31,7 +32,10 @@ not save the video; if the package is written first, the script has to deliver s
 
    It checks length, the keyword in the first 40 characters, a concrete number or object, bait words, caps,
    exclamation marks and thumbnail overlap. It is a lint, not a prediction: it drops weak drafts, it cannot pick
-   the winner. Any FAIL (over 100 characters, or < or >) is not allowed.
+   the winner. Any FAIL (over 100 characters, or < or >) is not allowed. Add `--config channel.json` when the
+   channel has its own word lists and length band.
+   Start from `templates/youtube-operator.example.json` (`install.sh` puts a copy next to this skill; in the pack repo it
+   is in the root `templates/`).
 3. **Run the three tests** on the best two concepts:
    - **Truth**: every claim the title and thumbnail make, or imply, has a timestamp in the video that shows it.
    - **Phone**: the thumbnail at 120 px and 240 px wide, next to the 6 real thumbnails, light and dark mode, with a

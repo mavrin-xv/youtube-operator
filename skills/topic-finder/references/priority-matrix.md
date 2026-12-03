@@ -1,5 +1,8 @@
 # Priority matrix (100 points)
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+> The lists and numbers that `topic_score.py` checks live in JSON: the `topics` section of `templates/youtube-operator.example.json`, passed with `--config`. That file is the slot the script reads.
+
 | Criterion | Max | 0 points | Full points |
 |---|---|---|---|
 | Audience interest | 20 | nobody asks, no outliers | many askers, neighbour outliers of 3x or more |

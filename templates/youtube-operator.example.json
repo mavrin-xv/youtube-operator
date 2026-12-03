@@ -1,0 +1,153 @@
+{
+  "_comment": "Shipped defaults for youtube-operator. Copy this file, edit the copy, pass it with --config PATH. Each script reads only its own section and ignores keys it does not know. A CLI flag beats this file; this file beats the built-in default. How to fill it from your own channel: docs/build-your-own-canon.md.",
+  "titles": {
+    "_comment": "title_score.py. bait costs bait_penalty points per hit, vague costs vague_penalty. best_length and word_count are [min, max]. front_chars is where the --keyword must sit. stop_words are ignored when the thumbnail text is compared with the title. A list key replaces the whole built-in list.",
+    "bait": [
+      "ultimate",
+      "insane",
+      "nobody tells you",
+      "no one tells you",
+      "you won't believe",
+      "mind-blowing",
+      "mind blowing",
+      "shocking",
+      "secret",
+      "hack",
+      "hacks",
+      "game changer",
+      "game-changer",
+      "must watch",
+      "must-watch",
+      "best ever",
+      "crazy",
+      "epic",
+      "unbelievable",
+      "gone wrong",
+      "life-changing",
+      "everything you need to know",
+      "will blow your mind"
+    ],
+    "vague": [
+      "things",
+      "stuff",
+      "everything",
+      "tips and tricks",
+      "some tips"
+    ],
+    "stop_words": [
+      "a",
+      "an",
+      "the",
+      "and",
+      "or",
+      "of",
+      "to",
+      "in",
+      "on",
+      "for",
+      "with",
+      "my",
+      "your",
+      "you",
+      "i",
+      "is",
+      "are",
+      "why",
+      "how",
+      "what",
+      "this",
+      "that",
+      "it",
+      "at",
+      "by",
+      "from",
+      "vs"
+    ],
+    "front_chars": 40,
+    "best_length": [
+      30,
+      60
+    ],
+    "word_count": [
+      4,
+      10
+    ],
+    "bait_penalty": 10,
+    "vague_penalty": 5,
+    "max_thumb_words": 4
+  },
+  "script": {
+    "_comment": "script_lint.py. openers block a script when found in the first spoken line. weak_transitions warn at the start of a sentence. outro phrases warn after outro_tail_start (share of the script). promise_words are what counts as a promise in the first two sentences. wpm, max_words and reset are the defaults of the flags with the same names.",
+    "openers": [
+      "welcome back",
+      "welcome to",
+      "hey guys",
+      "hi guys",
+      "hello everyone",
+      "what's up",
+      "whats up",
+      "in this video",
+      "today we're going to",
+      "today i'm going to",
+      "before we start",
+      "before we get started",
+      "don't forget to subscribe",
+      "make sure to subscribe",
+      "my name is"
+    ],
+    "weak_transitions": [
+      "next",
+      "moving on",
+      "also",
+      "another thing",
+      "now let's",
+      "now lets",
+      "okay so",
+      "ok so",
+      "alright"
+    ],
+    "outro": [
+      "thanks for watching",
+      "thank you for watching",
+      "like and subscribe",
+      "smash that",
+      "hit the bell",
+      "see you next time",
+      "see you in the next",
+      "that's it for today",
+      "that's all for today"
+    ],
+    "promise_words": [
+      "why",
+      "how",
+      "what",
+      "here's",
+      "this is the",
+      "the reason",
+      "you'll",
+      "by the end"
+    ],
+    "wpm": 150,
+    "max_words": 20,
+    "reset": 90,
+    "target_tolerance": 0.1,
+    "outro_tail_start": 0.85
+  },
+  "topics": {
+    "_comment": "topic_score.py. max holds the criteria (CSV columns) and their maximum points. A row with 0 in any gate_criteria column is research first. outlier_only_ratio is the neighbour ratio that labels an unquoted topic outlier only.",
+    "max": {
+      "interest": 20,
+      "question": 20,
+      "contribution": 15,
+      "evidence": 15,
+      "visual": 15,
+      "cost": 10,
+      "series": 5
+    },
+    "gate_criteria": [
+      "contribution",
+      "evidence"
+    ],
+    "outlier_only_ratio": 3
+  }
+}

@@ -11,6 +11,7 @@ Seven Agent Skills for running a YouTube channel from lane to 28-day review. The
 - `skills/<name>/SKILL.md`: what the agent does and when. Frontmatter has `name` (same as the folder) and `description` only. Keep each under 500 lines; long material goes in `references/`.
 - `skills/<name>/scripts/*.py`: Python 3.8+, standard library only, each with `--help`. Network calls only in `outlier_finder.py --channels` and `comment_questions.py --video`, and only with `YOUTUBE_API_KEY` from the environment.
 - `skills/<name>/templates/`: files the agent copies and fills (video card, channel card, claims register, description, checklists, postmortem, decision journal).
+- `templates/youtube-operator.example.json`: the built-in defaults of `title_score.py`, `script_lint.py` and `topic_score.py` as a config file (`--config`). `templates/channel-canon.md`: the blank canon file a user fills. If you change a default in a script, change the example JSON too. Method: `docs/build-your-own-canon.md`.
 - `examples/data/`: an invented woodworking channel and its neighbours. Sample files carry a `fetched` date; scripts read them as of that date so outputs stay stable.
 - `examples/script.md`, `examples/description.md`, `examples/data/thumb-small.png`: problems planted on purpose (weak transitions, outro filler, an untagged number, a link without utm, a thumbnail under 1280x720). Do not fix them.
 

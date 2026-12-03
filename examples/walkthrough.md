@@ -5,7 +5,7 @@ Studio, Bench and Burr, Garage Craft Co) are invented too, and so are all of the
 output from the scripts on the files in `examples/data/`. Sample files are read as of their `fetched` date
 (2026-03-01), so the results do not change as time passes.
 
-Run everything from the repo root. Use `python3` or `python3` if `python` is not Python 3.
+Run everything from the repo root. Use `python` or `py -3` if `python3` is not Python 3 on your machine.
 
 ## 1. Where the channel stands (channel-lane)
 
@@ -65,9 +65,9 @@ python3 skills/topic-finder/scripts/comment_questions.py --file examples/data/co
 ```
 
 ```
-1. [4 asked, 58 likes]  cup, tabletop, stop, week, humid
+1. [4 asked, 58 likes]  cup, tabletop, stop, after, away
    "Why did my oak tabletop cup after two weeks? I finished both sides."
-2. [4 asked, 40 likes]  finish, walnut, safe, food, cut
+2. [4 asked, 40 likes]  finish, walnut, board, cup, cut
    "What finish did you use on the walnut?"
 ```
 

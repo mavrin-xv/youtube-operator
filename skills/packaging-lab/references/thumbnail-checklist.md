@@ -1,5 +1,7 @@
 # Thumbnail checklist (and A/B prep)
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+
 ## File (YouTube limits)
 
 - [ ] At least 1280 x 720, 16:9. Larger is fine (3840 x 2160 is common).

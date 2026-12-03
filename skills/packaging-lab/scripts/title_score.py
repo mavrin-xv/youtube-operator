@@ -20,6 +20,11 @@ Usage:
   python title_score.py "Why Your Tabletop Cupped" "The ULTIMATE Guide to Wood Movement!!" --keyword "tabletop cupped"
   python title_score.py --file titles.txt --keyword "tabletop" --thumb "3 FIXES" --surface search
   python title_score.py "..." --format json
+  python title_score.py --file titles.txt --config my-channel.json
+
+The word lists and thresholds below are shipped defaults. --config PATH reads the "titles" section
+of a JSON file (keys as in templates/youtube-operator.example.json) and overrides them. Without
+--config nothing changes.
 
 Exit codes: 0 ok, 1 at least one title over 100 characters or containing < or >.
 """
@@ -33,6 +38,52 @@ BAIT = ["ultimate", "insane", "nobody tells you", "no one tells you", "you won't
         "crazy", "epic", "unbelievable", "gone wrong", "life-changing", "everything you need to know", "will blow your mind"]
 VAGUE = ["things", "stuff", "everything", "tips and tricks", "some tips"]
 STOP = set("a an the and or of to in on for with my your you i is are why how what this that it at by from vs".split())
+CFG = {"front_chars": 40, "best_length": [30, 60], "bait_penalty": 10, "vague_penalty": 5,
+       "max_thumb_words": 4, "word_count": [4, 10]}
+
+def load_config(path, section):
+    if not path:
+        return {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except OSError as e:
+        raise SystemExit(f"config: cannot read {path}: {e.strerror}")
+    except ValueError as e:
+        raise SystemExit(f"config: {path} is not valid JSON ({e})")
+    sec = data.get(section) if isinstance(data, dict) else None
+    return sec if isinstance(sec, dict) else {}
+
+
+def str_list(v, key):
+    if not isinstance(v, list) or not all(isinstance(x, str) and x for x in v):
+        raise SystemExit(f"config: {key} must be a list of non-empty strings")
+    return v
+
+
+def number(v, key):
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        raise SystemExit(f"config: {key} must be a number")
+    return v
+
+
+def apply_config(cfg):
+    global BAIT, VAGUE, STOP
+    if "bait" in cfg:
+        BAIT = [b.lower() for b in str_list(cfg["bait"], "titles.bait")]
+    if "vague" in cfg:
+        VAGUE = [v.lower() for v in str_list(cfg["vague"], "titles.vague")]
+    if "stop_words" in cfg:
+        STOP = {w.lower() for w in str_list(cfg["stop_words"], "titles.stop_words")}
+    for k in ("front_chars", "bait_penalty", "vague_penalty", "max_thumb_words"):
+        if k in cfg:
+            CFG[k] = number(cfg[k], "titles." + k)
+    for k in ("best_length", "word_count"):
+        if k in cfg:
+            v = cfg[k]
+            if not isinstance(v, list) or len(v) != 2:
+                raise SystemExit(f"config: titles.{k} must be [min, max]")
+            CFG[k] = [number(v[0], "titles." + k), number(v[1], "titles." + k)]
 
 
 def content_words(s):
@@ -48,15 +99,17 @@ def score(title, keyword, thumb, surface):
         fatal.append(f"{n} chars, YouTube allows 100")
     if "<" in t or ">" in t:
         fatal.append("contains < or >, YouTube rejects them in titles")
-    pts = 15 if 30 <= n <= 60 else 10 if 61 <= n <= 70 else 8 if n < 30 else 4
-    checks.append(("length", pts, 15, f"{n} chars" + ("" if n <= 60 else f"; mobile shows about: \"{t[:57]}...\"")))
+    lo, hi = CFG["best_length"]
+    front = CFG["front_chars"]
+    pts = 15 if lo <= n <= hi else 10 if hi < n <= hi + 10 else 8 if n < lo else 4
+    checks.append(("length", pts, 15, f"{n} chars" + ("" if n <= hi else f"; mobile shows about: \"{t[:hi - 3]}...\"")))
     if keyword:
         kws = keyword.lower().split()
-        head = low[:40]
+        head = low[:front]
         if all(k in head for k in kws):
-            checks.append(("front-loaded", 15, 15, f"'{keyword}' in first 40 chars"))
+            checks.append(("front-loaded", 15, 15, f"'{keyword}' in first {front} chars"))
         elif all(k in low for k in kws):
-            checks.append(("front-loaded", 7, 15, f"'{keyword}' present but after char 40"))
+            checks.append(("front-loaded", 7, 15, f"'{keyword}' present but after char {front}"))
         else:
             checks.append(("front-loaded", 0, 15, f"'{keyword}' missing"))
     else:
@@ -65,20 +118,21 @@ def score(title, keyword, thumb, surface):
     checks.append(("concrete", 10 if concrete else 0, 10, "has a number or price" if concrete else "no number, price or count"))
     hits = [b for b in BAIT if re.search(r"(?<![a-z])" + re.escape(b) + r"(?![a-z])", low)]
     vague = [v for v in VAGUE if re.search(r"\b" + re.escape(v) + r"\b", low)]
-    plain = max(0, 20 - 10 * len(hits) - 5 * len(vague))
+    plain = max(0, 20 - CFG["bait_penalty"] * len(hits) - CFG["vague_penalty"] * len(vague))
     checks.append(("plain language", plain, 20, ("bait: " + ", ".join(hits) if hits else "no bait words") +
                    ("; vague: " + ", ".join(vague) if vague else "")))
     checks.append(("no exclamation", 0 if "!" in t else 10, 10, "has '!'" if "!" in t else "ok"))
     caps = [w for w in re.findall(r"\b[A-Z]{5,}\b", t)]
     checks.append(("no shouting", 0 if caps else 10, 10, "caps: " + ", ".join(caps) if caps else "ok"))
     wc = len(t.split())
-    checks.append(("word count", 10 if 4 <= wc <= 10 else 5, 10, f"{wc} words"))
+    checks.append(("word count", 10 if CFG["word_count"][0] <= wc <= CFG["word_count"][1] else 5, 10, f"{wc} words"))
+    max_thumb = CFG["max_thumb_words"]
     if thumb is None:
-        checks.append(("thumbnail text", 5, 10, "no --thumb given; plan 0-4 words of thumbnail text with the title"))
+        checks.append(("thumbnail text", 5, 10, f"no --thumb given; plan 0-{max_thumb} words of thumbnail text with the title"))
     else:
         tw = len(thumb.split())
         overlap = content_words(thumb) & content_words(t)
-        p = 10 if tw <= 4 else 3
+        p = 10 if tw <= max_thumb else 3
         note = f"{tw} words"
         if surface == "browse" and overlap:
             p = min(p, 3)
@@ -101,7 +155,9 @@ def main():
     ap.add_argument("--thumb", help="planned thumbnail text")
     ap.add_argument("--surface", choices=["search", "browse"], default="search", help="where most views will come from")
     ap.add_argument("--format", choices=["md", "json"], default="md")
+    ap.add_argument("--config", help="JSON file; its \"titles\" section overrides the built-in lists and thresholds")
     a = ap.parse_args()
+    apply_config(load_config(a.config, "titles"))
     titles = list(a.titles)
     if a.file:
         with open(a.file, encoding="utf-8") as f:

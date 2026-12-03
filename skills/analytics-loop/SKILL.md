@@ -41,7 +41,10 @@ packaging numbers. Views and watch time also come from the API if you prefer it.
 5. Write one line in `templates/decision-journal.md` for every change: date, what, why (which number), what you
    expect, when you check.
 6. At 28 days, finish the postmortem (`templates/postmortem.md`) and feed the lesson into the topic matrix and the
-   packaging rules.
+   packaging rules: one dated line in the Lessons log of the channel's canon file
+   (blank: `templates/channel-canon.md`, copied here by `install.sh`). The shipped rules are an
+   example and the canon file is where the channel's own rules build up (see `docs/build-your-own-canon.md` in
+   the pack repo).
 
 ## Metrics, briefly
 

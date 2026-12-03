@@ -27,6 +27,9 @@ they use. A score tells you which of your ideas you can actually prove on screen
    Read the shape-lift table at the end: a title shape (number, question, money, first person) that is far more
    common among outliers than among all videos is a hint, not a rule. Details:
    [references/outliers.md](references/outliers.md).
+   No key: build `neighbours.json` by hand in the shape of `examples/data/neighbours.json` in the pack repo (handle,
+   subscribers, and per video: title, published date, views from the channel's public Videos tab; `fetched` is the
+   day you copied the numbers), then run `python3 scripts/outlier_finder.py --sample neighbours.json`.
 2. **Write down the question each outlier answered**, in one line, in the viewer's words. Copy the question, never
    the package. A copied title on a smaller channel loses to the original.
 3. **Demand from comments.** For the top 3 to 5 outliers, and for your own last videos:
@@ -35,6 +38,8 @@ they use. A score tells you which of your ideas you can actually prove on screen
    python3 scripts/comment_questions.py --video VIDEO_ID --max 300 --save comments.json
    ```
 
+   No key: paste the comments into a JSON list of strings (or `{"text", "likes"}` objects) and use
+   `--file comments.json` instead of `--video`.
    It drops praise and spam, keeps questions, and groups them by shared words. Quote the clearest comment in each
    group word for word. Other demand sources, ranked by how direct they are, are in
    [references/demand-signals.md](references/demand-signals.md).
@@ -47,7 +52,10 @@ they use. A score tells you which of your ideas you can actually prove on screen
 
    The criteria and what 0 and full points look like are in
    [references/priority-matrix.md](references/priority-matrix.md). Score honestly: the matrix is only as good as
-   the evidence column.
+   the evidence column. The weights are a shipped example: recalibrate them on your own published videos and
+   pass them with `--config channel.json` (see `docs/build-your-own-canon.md` in the pack repo).
+   Start from `templates/youtube-operator.example.json` (`install.sh` puts a copy next to this skill; in the pack repo it
+   is in the root `templates/`).
 5. **Pick** the highest score that passes the gate. Write the topic block of the video card: the viewer question with
    its source, the proof you will show, three competing videos and how yours differs, the next video it leads to.
 

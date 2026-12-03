@@ -1,5 +1,8 @@
 # The first 30 seconds
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+> The lists and numbers that `script_lint.py` checks live in JSON: the `script` section of `templates/youtube-operator.example.json`, passed with `--config`. That file is the slot the script reads.
+
 The share of viewers still watching at 0:30 (shown in Studio as intro retention, here called R30) is the first number
 that tells you whether the package and the opening agree.
 

@@ -1,5 +1,7 @@
 # Script structures
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+
 Pick one per video. Mixing two usually produces a middle that drifts.
 
 | Structure | Use when | Spine |

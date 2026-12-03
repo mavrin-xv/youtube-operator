@@ -39,6 +39,13 @@ for s in "$HERE"/skills/*/; do
   find "$DEST/skills/$name" -name __pycache__ -type d -prune -exec rm -r {} + 2>/dev/null || true
   say "installed skill $name"
 done
+if [ -d "$HERE/templates" ]; then   # config example and blank canon file, next to every skill that points to them
+  for name in video-pipeline packaging-lab retention-script topic-finder analytics-loop; do
+    [ -d "$DEST/skills/$name" ] || continue
+    mkdir -p "$DEST/skills/$name/templates"
+    cp "$HERE"/templates/* "$DEST/skills/$name/templates/"
+  done
+fi
 
 if [ -n "$PY" ]; then
   "$PY" "$DEST/skills/topic-finder/scripts/outlier_finder.py" --help >/dev/null && say "scripts run with $PY"

@@ -19,7 +19,8 @@ understands in every block, and end while something is still happening.
 
 1. **Pick one structure** from [references/structures.md](references/structures.md) (problem, causes, fix; myth
    list; race; journey of one object; before and after; teardown; build-along; question ladder). Name it in the
-   video card.
+   video card. The structures and the opening rules are a shipped example; the channel's own canon file wins
+   (see `docs/build-your-own-canon.md` in the pack repo).
 2. **Write the first 30 seconds** by the rules in [references/first-30-seconds.md](references/first-30-seconds.md):
    the first line confirms the package in other words; the question is clear by 0:05; by 0:30 the viewer knows why
    it matters and what shape the answer takes ("three causes, one test").
@@ -40,7 +41,10 @@ understands in every block, and end while something is still happening.
 
    Blockers (exit 1): a throat-clearing opener, a claim tag with no register row. Warnings: long sentences, weak
    transitions, stretches without a reset, a late payoff, outro filler, untagged numbers, a length miss over 10%.
-   Fix them or write why you keep one.
+   Fix them or write why you keep one. Add `--config channel.json` when the channel has its own phrase lists
+   and limits.
+   Start from `templates/youtube-operator.example.json` (`install.sh` puts a copy next to this skill; in the pack repo it
+   is in the root `templates/`).
 8. **Read it aloud once**, or run it through text to speech. Rewrite anything you trip over.
 9. **Cheap tests** with fresh readers (people or agents who did not write it): explain the main idea back in three
    sentences; which sentences can go without loss; what is wrong or oversimplified. Fix what two tests flag.
